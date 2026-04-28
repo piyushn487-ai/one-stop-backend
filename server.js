@@ -30,7 +30,19 @@ app.use(express.urlencoded({ extended: true }));
 app.get("/", (req, res) => {
   res.send("One Stop backend is running 🚀");
 });
-
+app.get("/test-products", (req, res) => {
+  res.json({
+    message: "Test products route working",
+    mountedRoutes: [
+      "/api/auth",
+      "/api/orders",
+      "/api/products",
+      "/api/wishlist",
+      "/api/cart",
+      "/api/buy-history"
+    ]
+  });
+}); 
 app.use("/api/auth", authRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/products", productRoutes);

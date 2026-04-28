@@ -46,3 +46,42 @@ exports.removeFromCart = async (req, res) => {
         res.status(500).json({ success: false });
     }
 };
+// CLEAR CART
+exports.clearCart = async (req, res) => {
+    try {
+        const { userEmail } = req.body;
+
+        await Cart.deleteMany({ userEmail });
+
+        res.json({ success: true, message: "Cart cleared" });
+
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+};
+
+// UPDATE QUANTITY
+exports.updateQuantity = async (req, res) => {
+    try {
+        const { userEmail, productId, quantity } = req.body;
+
+        const item = await Cart.findOne({ userEmail, productId });
+
+        if (!item) {
+            return res.json({ success: false, message: "Item not found" });
+        }
+
+        if (quantity <= 0) {
+            await Cart.deleteOne({ userEmail, productId });
+            return res.json({ success: true, message: "Item removed" });
+        }
+
+        item.quantity = quantity;
+        await item.save();
+
+        res.json({ success: true, message: "Quantity updated" });
+
+    } catch (err) {
+        res.status(500).json({ success: false, message: err.message });
+    }
+};

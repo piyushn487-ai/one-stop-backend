@@ -1,15 +1,16 @@
-const Order = require("../models/Order");
+const Order = require("../models/orderModel");
 
 // CREATE ORDER
 const createOrder = async (req, res) => {
   try {
-    console.log("HEADERS:", req.headers);
-    console.log("BODY:", req.body);
+    const { items, total, name, address, phone, userEmail } = req.body;
 
-    const { items, total, name, address, phone } = req.body;
+    if (!items || items.length === 0) {
+      return res.status(400).json({ message: "Cart is empty" });
+    }
 
     const order = await Order.create({
-      user: req.user._id,
+      userEmail,
       items,
       total,
       name,
@@ -18,6 +19,7 @@ const createOrder = async (req, res) => {
     });
 
     res.status(201).json({
+      success: true,
       message: "Order placed successfully",
       order
     });
@@ -27,12 +29,17 @@ const createOrder = async (req, res) => {
   }
 };
 
-// GET MY ORDERS
+// GET ORDERS BY EMAIL
 const getMyOrders = async (req, res) => {
   try {
-    const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
+    const { userEmail } = req.params;
 
-    res.status(200).json(orders);
+    const orders = await Order.find({ userEmail }).sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      orders
+    });
 
   } catch (error) {
     res.status(500).json({ message: error.message });

@@ -3,11 +3,15 @@ const router = express.Router();
 const {
     addToCart,
     getCart,
-    removeFromCart
+    removeFromCart,
+    clearCart,
+    updateQuantity
 } = require("../controllers/cartController");
 
 router.post("/add", addToCart);
 router.get("/:userEmail", getCart);
 router.post("/remove", removeFromCart);
+router.post("/clear", clearCart);
+router.post("/update", updateQuantity);
 
 module.exports = router;

@@ -4,7 +4,7 @@ const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-router.post("/", protect, createOrder);
-router.get("/my-orders", protect, getMyOrders);
+router.post("/", createOrder);
+router.get("/:userEmail", getMyOrders);
 
 module.exports = router;
